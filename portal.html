@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Klyro Client Portal — track project stages, settle advance payments and invoices, and manage support tickets." />
+  <title>Klyro | Client Portal Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=7" />
+</head>
+<body class="is-loading">
+  <!-- LUXURY LOGO LOADER -->
+  <div class="luxury-loader" id="luxuryLoader" role="status" aria-label="Loading Klyro Client Portal">
+    <div class="loader-inner">
+      <div class="loader-crest">
+        <svg class="loader-ring" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="goldRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f7e39c" />
+              <stop offset="50%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#9e7419" />
+            </linearGradient>
+          </defs>
+          <circle class="loader-ring-track" cx="60" cy="60" r="54" />
+          <circle class="loader-ring-arc" cx="60" cy="60" r="54" stroke="url(#goldRingGrad)" />
+        </svg>
+        <span class="loader-k">K</span>
+      </div>
+      <div class="loader-brand">KLYRO</div>
+      <div class="loader-sub">CLIENT PORTAL WORKSPACE</div>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <div id="framerOverlayRoot"></div>
+  <canvas id="goldParticles" aria-hidden="true"></canvas>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true">
+    <div class="curtain-emblem"><span>K</span><small>KLYRO</small></div>
+  </div>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Klyro Client Workspace · Encrypted Session</span>
+      <div>
+        <a href="index.html">← Back to Main Website</a>
+        <a href="index.html#support">Quick Support</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="home">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Klyro home"><span class="brand-mark">K</span><span class="brand-name">KLYRO</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav id="nav">
+        <a href="index.html">Home</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#support">Support</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="nav-cta glow-btn" href="index.html">← Main Site</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="portal-section section-surface" id="portal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">CLIENT PORTAL</div>
+            <h2 class="animate-heading">Track projects, invoices<br>&amp; <span>support in one place.</span></h2>
+          </div>
+          <p>Monitor live stages from Planning to Completed, settle advance payments or invoices online, and manage your technical support tickets.</p>
+        </div>
+
+        <!-- Logged-Out Gate (if visited directly without active session) -->
+        <div class="portal-login-wrap" id="portalLoginWrap" hidden>
+          <div class="portal-login-card luxury-panel">
+            <div class="portal-login-info">
+              <span class="portal-pill">SECURE CLIENT WORKSPACE</span>
+              <h3>Sign in to your Klyro Client Portal</h3>
+              <p>Access real-time project milestones, downloadable invoices, online advance payments, and dedicated technical support.</p>
+              <ul class="portal-perks">
+                <li><strong>Project Tracking:</strong> Live progress across Planning, Development, Testing, and Completed stages.</li>
+                <li><strong>Online Payments:</strong> Instant advance payments, invoice settlement, and digital receipts.</li>
+                <li><strong>Support Ticket System:</strong> Report technical issues with priority SLAs and status updates.</li>
+              </ul>
+            </div>
+            <form class="portal-login-form" id="portalLoginForm">
+              <label for="portalEmail">Client Email</label>
+              <input id="portalEmail" type="email" placeholder="you@company.com" required />
+              <label for="portalPassword">Access Password</label>
+              <input id="portalPassword" type="password" placeholder="Enter password" required />
+              <p class="portal-error" id="portalLoginError" role="alert"></p>
+              <button class="button button-gold glow-btn" type="submit">Log in to Portal <span>↗</span></button>
+              <a class="button button-outline" href="register.html">New Client <span>↗</span></a>
+            </form>
+          </div>
+        </div>
+
+        <!-- Authenticated Portal Dashboard -->
+        <div class="portal-dashboard luxury-panel" id="portalDashboard">
+          <div class="portal-bar">
+            <div class="portal-user">
+              <div class="portal-avatar" id="portalAvatar">AM</div>
+              <div>
+                <strong id="portalUserName">Alex Morgan</strong>
+                <span id="portalUserCompany">Meridian Financial Group · Active Client</span>
+              </div>
+            </div>
+            <div class="portal-tabs" role="tablist" aria-label="Client portal sections">
+              <button type="button" class="portal-tab active" data-tab="tracking" role="tab" aria-selected="true">Project Tracking</button>
+              <button type="button" class="portal-tab" data-tab="payments" role="tab" aria-selected="false">Online Payments</button>
+              <button type="button" class="portal-tab" data-tab="tickets" role="tab" aria-selected="false">Support Tickets</button>
+            </div>
+            <button type="button" class="button button-outline portal-logout" id="portalLogoutBtn">Sign out</button>
+          </div>
+
+          <div class="portal-panel active" id="tab-tracking" role="tabpanel">
+            <div class="portal-summary-row" id="trackingSummary"></div>
+            <div class="project-cards" id="projectList"></div>
+          </div>
+
+          <div class="portal-panel" id="tab-payments" role="tabpanel" hidden>
+            <div class="portal-summary-row" id="paymentSummary"></div>
+            <div class="invoice-table-wrap">
+              <table class="invoice-table">
+                <thead>
+                  <tr>
+                    <th>Invoice / Ref</th>
+                    <th>Description</th>
+                    <th>Type</th>
+                    <th>Due Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="invoiceTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="portal-panel" id="tab-tickets" role="tabpanel" hidden>
+            <div class="tickets-layout">
+              <form class="ticket-form" id="portalTicketForm">
+                <h4>Report a Technical Issue</h4>
+                <label for="pTicketProject">Affected Project / System</label>
+                <select id="pTicketProject" required>
+                  <option value="Meridian Wealth Client App">Meridian Wealth Client App</option>
+                  <option value="Core Cloud Data Migration">Core Cloud Data Migration</option>
+                  <option value="AI Support Automation">AI Support Automation</option>
+                </select>
+                <label for="pTicketPriority">Severity</label>
+                <select id="pTicketPriority" required>
+                  <option value="Medium">Medium — Functional issue</option>
+                  <option value="High">High — Performance or workflow blocker</option>
+                  <option value="Critical">Critical — Production outage</option>
+                  <option value="Low">Low — Minor bug or question</option>
+                </select>
+                <label for="pTicketSubject">Issue Summary</label>
+                <input id="pTicketSubject" placeholder="e.g., Webhook timeout on invoice sync" required />
+                <label for="pTicketDesc">Technical Details</label>
+                <textarea id="pTicketDesc" rows="3" placeholder="Steps to reproduce, error codes, or environment..." required></textarea>
+                <button class="button button-gold glow-btn" type="submit">Submit Support Ticket <span>↗</span></button>
+              </form>
+              <div class="ticket-list-wrap">
+                <div class="ticket-list-head">
+                  <h4>Active &amp; Recent Support Tickets</h4>
+                  <span id="ticketCountBadge">0 tickets</span>
+                </div>
+                <div class="ticket-list" id="portalTicketList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark">K</span><span class="brand-name">KLYRO</span></a>
+      <div class="footer-columns">
+        <div><strong>Portal</strong><a href="portal.html?tab=tracking">Project Tracking</a><a href="portal.html?tab=payments">Online Payments</a><a href="portal.html?tab=tickets">Support Tickets</a></div>
+        <div><strong>Main Website</strong><a href="index.html#services">Services</a><a href="index.html#support">Support Desk</a><a href="index.html#contact">Contact</a></div>
+        <div><strong>Connect</strong><a href="index.html#about">About us</a><a href="index.html#insights">Insights</a><a href="index.html#contact">Contact</a></div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Klyro Software Solutions</span>
+      <span>Technology. Purpose. Precision.</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ONLINE PAYMENT CHECKOUT MODAL -->
+  <div class="modal-backdrop" id="paymentModal" hidden aria-modal="true" role="dialog" aria-labelledby="paymentModalTitle">
+    <div class="modal-card luxury-panel">
+      <div class="modal-head">
+        <div>
+          <span class="portal-pill">KLYRO SECURE CHECKOUT</span>
+          <h3 id="paymentModalTitle">Settle Invoice</h3>
+        </div>
+        <button type="button" class="modal-close" id="closePaymentModal" aria-label="Close payment modal">✕</button>
+      </div>
+      <div class="payment-summary-box" id="paymentModalSummary"></div>
+      <form id="paymentCheckoutForm">
+        <label>Payment Method</label>
+        <div class="pay-methods">
+          <label class="check-chip"><input type="radio" name="payMethod" value="Card" checked><span>Credit / Debit Card</span></label>
+          <label class="check-chip"><input type="radio" name="payMethod" value="UPI"><span>UPI / Instant Bank</span></label>
+          <label class="check-chip"><input type="radio" name="payMethod" value="Wire"><span>ACH / Wire Transfer</span></label>
+        </div>
+        <div id="payCardFields">
+          <label for="cardHolder">Cardholder / Authorized Name</label>
+          <input id="cardHolder" placeholder="Alex Morgan" required />
+          <div class="form-row">
+            <div>
+              <label for="cardNumber">Card Number (Demo)</label>
+              <input id="cardNumber" placeholder="4242 •••• •••• 4242" maxlength="19" required />
+            </div>
+            <div>
+              <label for="cardExpiry">Expiry / CVC</label>
+              <input id="cardExpiry" placeholder="08/29 · 424" required />
+            </div>
+          </div>
+        </div>
+        <button class="button button-gold glow-btn" type="submit" id="confirmPayBtn">Pay Now <span>↗</span></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FLOATING AI CHATBOT -->
+  <div class="chatbot-widget" id="chatbotWidget">
+    <button type="button" class="chatbot-fab glow-btn" id="chatbotToggle" aria-expanded="false" aria-controls="chatbotWindow">
+      <span class="chatbot-fab-icon">✦</span>
+      <span>Klyro AI</span>
+    </button>
+    <div class="chatbot-window" id="chatbotWindow" hidden role="dialog" aria-label="Klyro AI Assistant">
+      <div class="chatbot-header">
+        <div>
+          <strong>Klyro AI Assistant</strong>
+          <span>Online · Services, Pricing &amp; Portal Help</span>
+        </div>
+        <button type="button" class="modal-close" id="chatbotClose" aria-label="Close chat">✕</button>
+      </div>
+      <div class="chatbot-messages" id="chatbotMessages"></div>
+      <div class="chatbot-suggestions" id="chatbotSuggestions">
+        <button type="button" data-q="What services does Klyro offer?">Services</button>
+        <button type="button" data-q="How does the Client Portal work?">Client portal</button>
+        <button type="button" data-q="How do I pay an invoice or advance?">Payments</button>
+        <button type="button" data-q="How do I report a technical issue?">Support ticket</button>
+      </div>
+      <form class="chatbot-input-row" id="chatbotForm">
+        <input id="chatbotInput" type="text" placeholder="Ask about Klyro services, portal, payments..." autocomplete="off" required />
+        <button type="submit" class="button button-gold">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="script.js?v=7" defer></script>
+  <script type="module" src="motion-layer.js?v=7"></script>
+</body>
+</html>

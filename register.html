@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Register a new Klyro Client Portal account with your name, mobile number, email, and password." />
+  <title>Klyro | New Client Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=7" />
+</head>
+<body class="is-loading">
+  <div class="luxury-loader" id="luxuryLoader" role="status" aria-label="Loading Klyro registration">
+    <div class="loader-inner">
+      <div class="loader-crest">
+        <svg class="loader-ring" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="goldRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f7e39c" />
+              <stop offset="50%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#9e7419" />
+            </linearGradient>
+          </defs>
+          <circle class="loader-ring-track" cx="60" cy="60" r="54" />
+          <circle class="loader-ring-arc" cx="60" cy="60" r="54" stroke="url(#goldRingGrad)" />
+        </svg>
+        <span class="loader-k">K</span>
+      </div>
+      <div class="loader-brand">KLYRO</div>
+      <div class="loader-sub">NEW CLIENT ONBOARDING</div>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <div id="framerOverlayRoot"></div>
+  <canvas id="goldParticles" aria-hidden="true"></canvas>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true">
+    <div class="curtain-emblem"><span>K</span><small>KLYRO</small></div>
+  </div>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Klyro Client Onboarding · Secure Registration</span>
+      <div>
+        <a href="index.html">← Back to Main Website</a>
+        <a href="portal.html">Client Login</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="home">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Klyro home"><span class="brand-mark">K</span><span class="brand-name">KLYRO</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav id="nav">
+        <a href="index.html">Home</a>
+        <a href="index.html#services">Services</a>
+        <a href="portal.html">Client Login</a>
+        <a class="nav-cta glow-btn" href="index.html">← Main Site</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="portal-section section-surface" id="register">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">NEW CLIENT ACCOUNT</div>
+            <h2 class="animate-heading">Create your<br><span>Client Portal access.</span></h2>
+          </div>
+          <p>Register or update your client credentials below to track project milestones, settle invoices, and submit support tickets.</p>
+        </div>
+
+        <div class="portal-login-card luxury-panel">
+          <div class="portal-login-info">
+            <span class="portal-pill">CLIENT ONBOARDING</span>
+            <h3>Register as a Klyro Client</h3>
+            <p>Set up your personal portal login with your contact details and password. You can use these exact credentials right away to sign in to the Client Portal.</p>
+            <ul class="portal-perks">
+              <li><strong>Project Tracking:</strong> Real-time progress across Planning, Development, Testing, and Completed stages.</li>
+              <li><strong>Online Payments:</strong> Manage advance payments, milestone invoices, and instant receipts.</li>
+              <li><strong>Support Ticket System:</strong> Submit and track technical issues directly with Klyro engineers.</li>
+            </ul>
+          </div>
+
+          <form class="portal-login-form" id="newClientForm">
+            <label for="regName">Full Name</label>
+            <input id="regName" name="name" type="text" placeholder="Your full name" required />
+
+            <label for="regPhone">Mobile Number</label>
+            <input id="regPhone" name="phone" type="tel" placeholder="+91 98765 43210" required />
+
+            <label for="regEmail">Email Address</label>
+            <input id="regEmail" name="email" type="email" placeholder="you@company.com" required />
+
+            <div class="form-row">
+              <div>
+                <label for="regPassword">Password</label>
+                <input id="regPassword" name="password" type="password" minlength="4" placeholder="Create password" required />
+              </div>
+              <div>
+                <label for="regConfirmPassword">Confirm Password</label>
+                <input id="regConfirmPassword" name="confirmPassword" type="password" minlength="4" placeholder="Confirm password" required />
+              </div>
+            </div>
+
+            <p class="portal-error" id="regStatus" role="alert"></p>
+            <button class="button button-gold glow-btn" type="submit">Save &amp; Continue to Login <span>↗</span></button>
+            <a class="button button-outline" href="portal.html">Already registered? Log in →</a>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark">K</span><span class="brand-name">KLYRO</span></a>
+      <div class="footer-columns">
+        <div><strong>Client Portal</strong><a href="portal.html">Client Login</a><a href="register.html">New Client</a><a href="index.html#support">Support Desk</a></div>
+        <div><strong>Capabilities</strong><a href="index.html#services">Digital Engineering</a><a href="index.html#services">Cloud &amp; Modernization</a><a href="index.html#services">Data &amp; AI</a></div>
+        <div><strong>Connect</strong><a href="index.html#about">About us</a><a href="index.html#insights">Insights</a><a href="index.html#contact">Contact</a></div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Klyro Software Solutions</span>
+      <span>Technology. Purpose. Precision.</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="script.js?v=7" defer></script>
+  <script type="module" src="motion-layer.js?v=7"></script>
+</body>
+</html>

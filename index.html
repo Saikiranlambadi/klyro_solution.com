@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Klyro Software Solutions — luxury black-and-gold digital engineering, cloud, data, client portal, online payments, and support." />
+  <title>Klyro | Digital Engineering &amp; Software Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=7" />
+</head>
+<body class="is-loading">
+  <!-- LUXURY LOGO LOADER (enhanced by Framer Motion + GSAP, with instant offline fallback) -->
+  <div class="luxury-loader" id="luxuryLoader" role="status" aria-label="Loading Klyro experience">
+    <div class="loader-inner">
+      <div class="loader-crest">
+        <svg class="loader-ring" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="goldRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f7e39c" />
+              <stop offset="50%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#9e7419" />
+            </linearGradient>
+          </defs>
+          <circle class="loader-ring-track" cx="60" cy="60" r="54" />
+          <circle class="loader-ring-arc" cx="60" cy="60" r="54" stroke="url(#goldRingGrad)" />
+        </svg>
+        <span class="loader-k">K</span>
+      </div>
+      <div class="loader-brand">KLYRO</div>
+      <div class="loader-sub">BESPOKE SOFTWARE ENGINEERING</div>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- FRAMER MOTION OVERLAY ROOT (Page Transitions & Luxury Motion Controls) -->
+  <div id="framerOverlayRoot"></div>
+
+  <!-- FLOATING GOLD PARTICLES CANVAS -->
+  <canvas id="goldParticles" aria-hidden="true"></canvas>
+
+  <!-- SCROLL PROGRESS HAIRLINE -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- PAGE TRANSITION CURTAIN (GSAP fallback if Framer Motion CDN unavailable) -->
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true">
+    <div class="curtain-emblem"><span>K</span><small>KLYRO</small></div>
+  </div>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Enterprise technology crafted with precision</span>
+      <div>
+        <a href="#services" data-transition>Services</a>
+        <a href="#portal" data-transition>Client Portal</a>
+        <a href="#support" data-transition>Support</a>
+        <a href="#contact" data-transition>Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="home">
+    <div class="container header-inner">
+      <a class="brand" href="#home" data-transition aria-label="Klyro home"><span class="brand-mark">K</span><span class="brand-name">KLYRO</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav id="nav">
+        <a href="#services" data-transition>Services</a>
+        <a href="#portal" data-transition>Client Portal</a>
+        <a href="#support" data-transition>Support</a>
+        <a class="nav-cta glow-btn" href="#contact" data-transition>Let's connect <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg-shape"></div>
+      <div class="hero-grid-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">DIGITAL ENGINEERING <span></span> BUSINESS TRANSFORMATION</div>
+          <h1 class="animate-text">Technology that<br><em>creates possibilities.</em></h1>
+          <p class="hero-lead">We help organizations modernize, scale and build what's next through intelligent software, cloud, data and transparent end-to-end client delivery.</p>
+          <div class="hero-actions">
+            <a class="button button-gold glow-btn" href="#contact" data-transition>Talk to our experts <span>↗</span></a>
+            <a class="hero-link" href="#portal" data-transition>Open Client Portal <span>→</span></a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-orbit orbit-a"></div>
+          <div class="visual-orbit orbit-b"></div>
+          <div class="visual-core tilt-card"><div class="core-k">K</div><div class="core-label">KLYRO<br><small>ENGINEERING</small></div></div>
+          <div class="visual-card card-one tilt-card"><strong>Cloud</strong><span>Scale without limits</span></div>
+          <div class="visual-card card-two tilt-card"><strong>Data</strong><span>Turn insight into action</span></div>
+          <div class="visual-card card-three tilt-card"><strong>AI + Portal</strong><span>Track projects &amp; pay</span></div>
+          <div class="visual-number">01</div>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <div class="container hero-bottom-inner">
+          <span>Built for change</span><span>Strategy</span><i></i><span>Engineering</span><i></i><span>AI Automation</span><i></i><span>Client Delivery</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro container" id="about">
+      <div class="section-kicker">WHO WE ARE</div>
+      <div class="intro-content">
+        <h2 class="animate-heading">We combine <span>deep technology</span> with a clear understanding of business.</h2>
+        <p>Klyro Software Solutions partners with ambitious organizations to solve complex problems, simplify operations and create digital products people value. Our teams bring strategy, engineering, real-time project visibility and design together from idea to impact.</p>
+        <a class="under-link" href="#contact" data-transition>Discover Klyro <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="services section-surface" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">OUR CAPABILITIES</div><h2 class="animate-heading">From ambition<br>to <span>outcomes.</span></h2></div>
+          <p>End-to-end capabilities designed to help you modernize today and stay ready for tomorrow.</p>
+        </div>
+        <div class="capability-grid">
+          <article class="tilt-card"><span class="cap-number">01</span><div class="cap-icon">✦</div><h3>Digital Engineering</h3><p>Modern web platforms, custom applications and product engineering built for performance and scale.</p><a href="#contact" data-transition>Explore <span>→</span></a></article>
+          <article class="tilt-card"><span class="cap-number">02</span><div class="cap-icon">◈</div><h3>Cloud &amp; Modernization</h3><p>Cloud-native architecture, application modernization and reliable infrastructure for a faster business.</p><a href="#contact" data-transition>Explore <span>→</span></a></article>
+          <article class="tilt-card"><span class="cap-number">03</span><div class="cap-icon">⌁</div><h3>Data &amp; AI</h3><p>Turn your data into decisions with analytics, intelligent automation and practical AI solutions.</p><a href="#contact" data-transition>Explore <span>→</span></a></article>
+          <article class="tilt-card"><span class="cap-number">04</span><div class="cap-icon">◎</div><h3>Experience Design</h3><p>Human-centered experiences that make products simpler, more useful and easier to adopt.</p><a href="#contact" data-transition>Explore <span>→</span></a></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENT PORTAL: LOGIN, PROJECT TRACKING, ONLINE PAYMENTS & SUPPORT TICKETS -->
+    <section class="portal-section section-surface" id="portal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">CLIENT PORTAL</div>
+            <h2 class="animate-heading">Track projects, invoices<br>&amp; <span>support in one place.</span></h2>
+          </div>
+          <p>Clients log in to monitor live stages from Planning to Completed, settle advance payments or invoices online, and raise technical support tickets.</p>
+        </div>
+
+        <!-- Client Portal Sign-In Gate (opens portal.html on login) -->
+        <div class="portal-login-wrap" id="portalLoginWrap">
+          <div class="portal-login-card luxury-panel">
+            <div class="portal-login-info">
+              <span class="portal-pill">SECURE CLIENT WORKSPACE</span>
+              <h3>Sign in to your Klyro Client Portal</h3>
+              <p>Access real-time project milestones, downloadable invoices, online advance payments, and dedicated technical support on a dedicated workspace page.</p>
+              <ul class="portal-perks">
+                <li><strong>Project Tracking:</strong> Live progress across Planning, Development, Testing, and Completed stages.</li>
+                <li><strong>Online Payments:</strong> Instant advance payments, invoice settlement, and digital receipts.</li>
+                <li><strong>Support Ticket System:</strong> Report technical issues with priority SLAs and status updates.</li>
+              </ul>
+            </div>
+            <form class="portal-login-form" id="portalLoginForm">
+              <label for="portalEmail">Client Email</label>
+              <input id="portalEmail" type="email" placeholder="you@company.com" required />
+              <label for="portalPassword">Access Password</label>
+              <input id="portalPassword" type="password" placeholder="Enter password" required />
+              <p class="portal-error" id="portalLoginError" role="alert"></p>
+              <button class="button button-gold glow-btn" type="submit">Log in to Portal <span>↗</span></button>
+              <a class="button button-outline" href="register.html">New Client <span>↗</span></a>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT TICKET QUICK DESK -->
+    <section class="support-desk" id="support">
+      <div class="container support-inner">
+        <div class="support-copy">
+          <div class="section-kicker">SUPPORT TICKET SYSTEM</div>
+          <h2 class="animate-heading">Fast resolution for<br><span>technical issues.</span></h2>
+          <p>Already in production or testing? Submit a technical issue directly here or manage your full ticket queue inside the Client Portal.</p>
+          <div class="support-sla">
+            <div class="tilt-card"><strong>&lt; 15 min</strong><span>Critical incident response</span></div>
+            <div class="tilt-card"><strong>24 / 7</strong><span>Monitoring &amp; escalation</span></div>
+            <div class="tilt-card"><strong>100%</strong><span>Tracked in Client Portal</span></div>
+          </div>
+          <button type="button" class="button button-gold glow-btn" id="openPortalTicketsBtn">View Tickets in Client Portal <span>→</span></button>
+        </div>
+
+        <form class="ticket-form luxury-panel" id="quickTicketForm">
+          <h4>Submit a Support Ticket</h4>
+          <div class="form-row">
+            <div>
+              <label for="qTicketEmail">Client / Reporter Email</label>
+              <input id="qTicketEmail" type="email" placeholder="you@company.com" required />
+            </div>
+            <div>
+              <label for="qTicketPriority">Priority</label>
+              <select id="qTicketPriority" required>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+          </div>
+          <label for="qTicketCategory">Issue Category</label>
+          <select id="qTicketCategory" required>
+            <option value="API &amp; Integrations">API &amp; Integrations</option>
+            <option value="Authentication &amp; Access">Authentication &amp; Access</option>
+            <option value="Cloud &amp; Deployment">Cloud &amp; Deployment</option>
+            <option value="Billing &amp; Payment Gateway">Billing &amp; Payment Gateway</option>
+            <option value="UI / Bug Report">UI / Bug Report</option>
+          </select>
+          <label for="qTicketSubject">Subject</label>
+          <input id="qTicketSubject" placeholder="Brief summary of the technical issue" required />
+          <label for="qTicketDesc">Description</label>
+          <textarea id="qTicketDesc" rows="3" placeholder="Describe what happened and expected behavior..." required></textarea>
+          <button class="button button-gold glow-btn" type="submit">Create Support Ticket <span>↗</span></button>
+          <p class="form-note" id="quickTicketStatus"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="industries container" id="industries">
+      <div class="section-kicker">INDUSTRIES</div>
+      <div class="industry-layout">
+        <div>
+          <h2 class="animate-heading">Technology with<br><span>context.</span></h2>
+          <p>We shape solutions around the realities of your industry, customers and teams.</p>
+        </div>
+        <div class="industry-list">
+          <a href="#contact" data-transition><span>Banking &amp; Financial Services</span><b>↗</b></a>
+          <a href="#contact" data-transition><span>Retail &amp; Consumer</span><b>↗</b></a>
+          <a href="#contact" data-transition><span>Healthcare &amp; Life Sciences</span><b>↗</b></a>
+          <a href="#contact" data-transition><span>Manufacturing &amp; Logistics</span><b>↗</b></a>
+          <a href="#contact" data-transition><span>Technology &amp; Startups</span><b>↗</b></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="solutions" id="solutions">
+      <div class="container solution-inner">
+        <div class="solution-copy">
+          <div class="section-kicker">WHY KLYRO</div>
+          <h2 class="animate-heading">Make change<br><span>work for you.</span></h2>
+          <p>We keep the complexity behind the scenes and focus on what matters: measurable progress, dependable technology and better experiences.</p>
+          <a class="button button-gold glow-btn" href="#contact" data-transition>Start a conversation <span>↗</span></a>
+        </div>
+        <div class="solution-stats">
+          <div class="tilt-card"><strong>01</strong><span>Business-first<br>thinking</span></div>
+          <div class="tilt-card"><strong>02</strong><span>Engineering<br>excellence</span></div>
+          <div class="tilt-card"><strong>03</strong><span>Long-term<br>partnership</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="insights" id="insights">
+      <div class="container">
+        <div class="section-head compact">
+          <div><div class="section-kicker">PERSPECTIVES</div><h2 class="animate-heading">Ideas for a <span>digital future.</span></h2></div>
+          <a class="under-link" href="#contact" data-transition>Talk to Klyro <span>↗</span></a>
+        </div>
+        <div class="insight-grid">
+          <article class="tilt-card"><div class="insight-image image-a"><span>01</span></div><small>ENGINEERING</small><h3>Build digital foundations that are ready to evolve.</h3><a href="#contact" data-transition>Read perspective →</a></article>
+          <article class="tilt-card"><div class="insight-image image-b"><span>02</span></div><small>AI &amp; DATA</small><h3>Move from data everywhere to decisions that matter.</h3><a href="#contact" data-transition>Read perspective →</a></article>
+          <article class="tilt-card"><div class="insight-image image-c"><span>03</span></div><small>EXPERIENCE</small><h3>Design technology around the people who use it.</h3><a href="#contact" data-transition>Read perspective →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-inner">
+        <div>
+          <div class="section-kicker">LET'S CONNECT</div>
+          <h2 class="animate-heading">Have a challenge?<br><span>Let's solve it.</span></h2>
+          <p>Tell us what you're trying to achieve. We'll bring the right people and ideas to the conversation.</p>
+          <div class="contact-points"><span>Strategy &amp; consulting</span><span>Software engineering</span><span>Digital transformation</span></div>
+        </div>
+        <form id="contactForm" class="luxury-panel">
+          <label for="name">Name</label>
+          <input id="name" name="name" placeholder="Your name" required>
+          <label for="email">Business email</label>
+          <input id="email" name="email" type="email" placeholder="you@company.com" required>
+          <label for="phone">Mobile number</label>
+          <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" required>
+          <label for="service">Area of interest</label>
+          <select id="service" name="service" required>
+            <option value="">Select one</option>
+            <option>Digital Engineering</option>
+            <option>Cloud &amp; Modernization</option>
+            <option>Data &amp; AI</option>
+            <option>Experience Design</option>
+            <option>Other</option>
+          </select>
+          <label for="message">Tell us about your challenge</label>
+          <textarea id="message" name="message" rows="4" placeholder="A few details about your project..."></textarea>
+          <button class="button button-gold glow-btn" type="submit">Send enquiry <span>↗</span></button>
+          <p class="form-note" id="formNote">Enquiries are sent directly to klllyyro@gmail.com.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="#home" data-transition><span class="brand-mark">K</span><span class="brand-name">KLYRO</span></a>
+      <div class="footer-columns">
+        <div><strong>Capabilities</strong><a href="#services" data-transition>Digital Engineering</a><a href="#services" data-transition>Cloud &amp; Modernization</a><a href="#services" data-transition>Data &amp; AI</a><a href="#services" data-transition>Experience Design</a></div>
+        <div><strong>Client Portal</strong><a href="#portal" data-transition>Client Login</a><a href="#portal" data-transition>Online Payments</a><a href="#support" data-transition>Support Tickets</a></div>
+        <div><strong>Connect</strong><a href="#about" data-transition>About us</a><a href="#insights" data-transition>Insights</a><a href="#contact" data-transition>Start a project</a></div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Klyro Software Solutions</span>
+      <span>Technology. Purpose. Precision.</span>
+      <a href="#home" data-transition>Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ONLINE PAYMENT CHECKOUT MODAL -->
+  <div class="modal-backdrop" id="paymentModal" hidden aria-modal="true" role="dialog" aria-labelledby="paymentModalTitle">
+    <div class="modal-card luxury-panel">
+      <div class="modal-head">
+        <div>
+          <span class="portal-pill">KLYRO SECURE CHECKOUT</span>
+          <h3 id="paymentModalTitle">Settle Invoice</h3>
+        </div>
+        <button type="button" class="modal-close" id="closePaymentModal" aria-label="Close payment modal">✕</button>
+      </div>
+      <div class="payment-summary-box" id="paymentModalSummary"></div>
+      <form id="paymentCheckoutForm">
+        <label>Payment Method</label>
+        <div class="pay-methods">
+          <label class="check-chip"><input type="radio" name="payMethod" value="Card" checked><span>Credit / Debit Card</span></label>
+          <label class="check-chip"><input type="radio" name="payMethod" value="UPI"><span>UPI / Instant Bank</span></label>
+          <label class="check-chip"><input type="radio" name="payMethod" value="Wire"><span>ACH / Wire Transfer</span></label>
+        </div>
+        <div id="payCardFields">
+          <label for="cardHolder">Cardholder / Authorized Name</label>
+          <input id="cardHolder" placeholder="Alex Morgan" required />
+          <div class="form-row">
+            <div>
+              <label for="cardNumber">Card Number (Demo)</label>
+              <input id="cardNumber" placeholder="4242 •••• •••• 4242" maxlength="19" required />
+            </div>
+            <div>
+              <label for="cardExpiry">Expiry / CVC</label>
+              <input id="cardExpiry" placeholder="08/29 · 424" required />
+            </div>
+          </div>
+        </div>
+        <button class="button button-gold glow-btn" type="submit" id="confirmPayBtn">Pay Now <span>↗</span></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FLOATING AI CHATBOT -->
+  <div class="chatbot-widget" id="chatbotWidget">
+    <button type="button" class="chatbot-fab glow-btn" id="chatbotToggle" aria-expanded="false" aria-controls="chatbotWindow">
+      <span class="chatbot-fab-icon">✦</span>
+      <span>Klyro AI</span>
+    </button>
+    <div class="chatbot-window" id="chatbotWindow" hidden role="dialog" aria-label="Klyro AI Assistant">
+      <div class="chatbot-header">
+        <div>
+          <strong>Klyro AI Assistant</strong>
+          <span>Online · Services, Pricing &amp; Portal Help</span>
+        </div>
+        <button type="button" class="modal-close" id="chatbotClose" aria-label="Close chat">✕</button>
+      </div>
+      <div class="chatbot-messages" id="chatbotMessages"></div>
+      <div class="chatbot-suggestions" id="chatbotSuggestions">
+        <button type="button" data-q="What services does Klyro offer?">Services</button>
+        <button type="button" data-q="How much does a project cost?">Project cost</button>
+        <button type="button" data-q="How does the Client Portal work?">Client portal</button>
+        <button type="button" data-q="How do I pay an invoice or advance?">Payments</button>
+        <button type="button" data-q="How do I report a technical issue?">Support ticket</button>
+      </div>
+      <form class="chatbot-input-row" id="chatbotForm">
+        <input id="chatbotInput" type="text" placeholder="Ask about Klyro services, pricing, portal..." autocomplete="off" required />
+        <button type="submit" class="button button-gold">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <!-- Core App + GSAP Animations -->
+  <script src="script.js?v=7" defer></script>
+  <!-- Framer Motion Luxury Loader, Page Transition Curtain & Interactive Spring Layer -->
+  <script type="module" src="motion-layer.js?v=7"></script>
+</body>
+</html>
